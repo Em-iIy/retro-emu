@@ -7,15 +7,17 @@ Created on: 11/06/2026
 
 void		CPU::SUBC(uint8_t b)
 {
-	uint8_t		&ra = AF.reg8b.hi;
+	uint8_t		a = getA();
 	uint16_t	bc = b + checkFlag(Flag::C);
-	uint16_t	result = ra - bc;
+	uint16_t	result = a - bc;
 	setFlag(Flag::N);
-	setFlag(Flag::H, checkBorrow(ra, bc, 3));
-	setFlag(Flag::C, (bc > ra));
+	setFlag(Flag::H, checkBorrow(a, bc, 3));
+	setFlag(Flag::C, (bc > a));
 
-	ra = result & 0xFF;
-	setFlag(Flag::Z, (ra == 0x00));
+	a = result & 0xFF;
+	setA(a);
+
+	setFlag(Flag::Z, (a == 0x00));
 }
 
 uint8_t		CPU::SUBC_A_R8(uint8_t &rb)

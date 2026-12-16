@@ -7,10 +7,12 @@ Created on: 11/06/2026
 
 void		CPU::OR(uint8_t b)
 {
-	uint8_t		&ra = AF.reg8b.hi;
+	uint8_t		a = getA();
 
-	ra |= b;
-	setFlag(Flag::Z, (ra == 0x00));
+	a |= b;
+	setA(a);
+
+	setFlag(Flag::Z, (a == 0x00));
 	unsetFlag(Flag::N);
 	unsetFlag(Flag::H);
 	unsetFlag(Flag::C);

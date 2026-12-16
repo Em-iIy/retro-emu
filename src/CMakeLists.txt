@@ -4,12 +4,11 @@
 add_subdirectory(CPU)
 add_subdirectory(Cartridge)
 add_subdirectory(Memory)
+add_subdirectory(Tests)
 
 add_executable(gb-EM-u
 	main.cpp
 	GameBoy.cpp
-
-	Tests/State.cpp
 
 	utils/readFile.cpp
 )
@@ -19,6 +18,7 @@ target_link_libraries(gb-EM-u
 		Cartridge
         CPU
         Memory
+        Tests
 )
 
 target_include_directories(gb-EM-u

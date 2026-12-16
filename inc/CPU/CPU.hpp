@@ -10,8 +10,6 @@ Created on: 09/04/2026
 #include "Instruction.hpp"
 #include "Memory/MemoryBus.hpp"
 
-#include "Tests/State.hpp"
-
 #include <functional>
 #include <array>
 
@@ -45,9 +43,6 @@ class CPU {
 
 		void		setIME(bool val);
 
-		void		setState(const State &state);
-		bool		checkState(const State &state);
-
 		void		printflags();
 		void		printRegisters();
 
@@ -60,34 +55,62 @@ class CPU {
 			Accumulator & Flags
 		*/
 		Register	AF;
+		uint8_t 	getA() const {return (AF.getHi());};
+		uint8_t 	getF() const {return (AF.getLo());};
+		uint16_t	getAF() const {return(AF.getValue());};
+		void		setA(const uint8_t val) {AF.setHi(val);};
+		void		setF(const uint8_t val) {AF.setLo(val & 0xF0);};
+		void		setAF(const uint16_t val) {AF.setValue(val & 0xFFF0);};
 
 		/*
 			Hi: B
 			Lo: C
 		*/
 		Register	BC;
+		uint8_t 	getB() const {return (BC.getHi());};
+		uint8_t 	getC() const {return (BC.getLo());};
+		uint16_t	getBC() const {return(BC.getValue());};
+		void		setB(const uint8_t val) {BC.setHi(val);};
+		void		setC(const uint8_t val) {BC.setLo(val);};
+		void		setBC(const uint16_t val) {BC.setValue(val);};
 
 		/*
 			Hi: D
 			Lo: E
 		*/
 		Register	DE;
+		uint8_t 	getD() const {return (DE.getHi());};
+		uint8_t 	getE() const {return (DE.getLo());};
+		uint16_t	getDE() const {return(DE.getValue());};
+		void		setD(const uint8_t val) {DE.setHi(val);};
+		void		setE(const uint8_t val) {DE.setLo(val);};
+		void		setDE(const uint16_t val) {DE.setValue(val);};
 
 		/*
 			Hi: H
 			Lo: L
 		*/
 		Register	HL;
+		uint8_t 	getH() const {return (HL.getHi());};
+		uint8_t 	getL() const {return (HL.getLo());};
+		uint16_t	getHL() const {return(HL.getValue());};
+		void		setH(const uint8_t val) {HL.setHi(val);};
+		void		setL(const uint8_t val) {HL.setLo(val);};
+		void		setHL(const uint16_t val) {HL.setValue(val);};
 
 		/*
 			Stack Pointer
 		*/
 		Register	SP;
+		uint16_t	getSP() const {return(SP.getValue());};
+		void		setSP(const uint16_t val) {SP.setValue(val);};
 
 		/*
 			Program Counter/Pointer
 		*/
 		Register	PC;
+		uint16_t	getPC() const {return(PC.getValue());};
+		void		setPC(const uint16_t val) {PC.setValue(val);};
 
 		/*
 			Interrupt Master Enable flag

@@ -18,6 +18,6 @@ uint8_t		CPU::RST(uint8_t idx)
 	_bus.writeByte(spValue - 2, PC.getLo());
 
 	SP.setValue(spValue - 2);
-	PC.setValue(RST_TABLE.at(idx));
+	setPC(RST_TABLE.at(idx));
 	return (1);
 }

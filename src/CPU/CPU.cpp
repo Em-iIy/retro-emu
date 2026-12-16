@@ -13,8 +13,8 @@ CPU::CPU(MemoryBus &bus): _bus(bus)
 	initInstructionTable();
 	initExtendedInstructionTable();
 	flushRegisters();
-	PC.setValue(0x100);
-	SP.setValue(0xFFFE);
+	setPC(0x100);
+	setSP(0xFFFE);
 }
 
 CPU::~CPU()
@@ -25,7 +25,7 @@ bool	CPU::cycle()
 {
 	currentInstructionData.clear();
 
-	uint16_t	pcState = PC.getValue();
+	uint16_t	pcState = getPC();
 	Instruction	currentInstruction = getInstruction();
 
 
@@ -46,12 +46,12 @@ void	CPU::setIME(bool val)
 
 void	CPU::flushRegisters()
 {
-	AF.setValue(0x0);
-	BC.setValue(0x0);
-	DE.setValue(0x0);
-	HL.setValue(0x0);
-	SP.setValue(0x0);
-	PC.setValue(0x0);
+	setAF(0x0);
+	setBC(0x0);
+	setDE(0x0);
+	setHL(0x0);
+	setSP(0x0);
+	setPC(0x0);
 }
 
 uint8_t		&CPU::get8BitRegister(RegisterName name)
@@ -104,7 +104,7 @@ uint16_t	&CPU::get16BitRegister(RegisterName name)
 
 uint8_t		CPU::fetchByte()
 {
-	uint8_t	ret = _bus.readByte(PC.getValue());
+	uint8_t	ret = _bus.readByte(getPC());
 	PC.incValue();
 	return (ret);
 }
@@ -241,7 +241,7 @@ uint8_t	CPU::EI()
 
 uint8_t	CPU::CPL()
 {
-	AF.reg8b.hi = ~AF.reg8b.hi;
+	setA(~getA());
 	setFlag(Flag::N);
 	setFlag(Flag::H);
 	return (1);

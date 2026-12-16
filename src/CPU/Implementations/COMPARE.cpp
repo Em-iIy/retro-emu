@@ -7,13 +7,16 @@ Created on: 11/06/2026
 
 void		CPU::COMPARE(uint8_t b)
 {
-	uint8_t	&ra = AF.reg8b.hi;
-	setFlag(Flag::N);
-	setFlag(Flag::H, checkBorrow(ra, b, 3));
-	setFlag(Flag::C, (b > ra));
+	uint8_t		a = getA();
 
-	ra -= b;
-	setFlag(Flag::Z, (ra == 0x00));
+	setFlag(Flag::N);
+	setFlag(Flag::H, checkBorrow(a, b, 3));
+	setFlag(Flag::C, (b > a));
+
+	a -= b;
+	setA(a);
+
+	setFlag(Flag::Z, (a == 0x00));
 }
 
 uint8_t		CPU::COMPARE_A_R8(uint8_t &rb)

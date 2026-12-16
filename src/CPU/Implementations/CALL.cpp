@@ -9,7 +9,7 @@ uint8_t		CPU::CALL_IM16()
 {
 	uint16_t	data = fetchImmediate2Bytes();
 	PUSH_R16(PC.reg16b);
-	PC.setValue(data);
+	setPC(data);
 	return (1);
 }
 
@@ -19,7 +19,7 @@ uint8_t		CPU::CALL_FLAG_IM16(Flag flag)
 	if (checkFlag(flag))
 	{
 		PUSH_R16(PC.reg16b);
-		PC.setValue(data);
+		setPC(data);
 	}
 	return (1);
 }
@@ -30,7 +30,7 @@ uint8_t		CPU::CALL_NFLAG_IM16(Flag flag)
 	if (!checkFlag(flag))
 	{
 		PUSH_R16(PC.reg16b);
-		PC.setValue(data);
+		setPC(data);
 	}
 	return (1);
 }
