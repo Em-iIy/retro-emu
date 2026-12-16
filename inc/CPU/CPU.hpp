@@ -97,6 +97,8 @@ class CPU {
 		void		setH(const uint8_t val) {HL.setHi(val);};
 		void		setL(const uint8_t val) {HL.setLo(val);};
 		void		setHL(const uint16_t val) {HL.setValue(val);};
+		void		incHL() {HL.incValue();};
+		void		decHL() {HL.decValue();};
 
 		/*
 			Stack Pointer

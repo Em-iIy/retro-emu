@@ -133,28 +133,28 @@ uint8_t	CPU::LOAD_R8_PIM16(uint8_t &dst)
 
 uint8_t	CPU::LOAD_PHLI_R8(uint8_t &src)
 {
-	_bus.writeByte(HL.getValue(), src);
-	HL.incValue();
+	_bus.writeByte(getHL(), src);
+	incHL();
 	return (1);
 }
 
 uint8_t	CPU::LOAD_R8_PHLI(uint8_t &dst)
 {
-	dst = _bus.readByte(HL.getValue());
-	HL.incValue();
+	dst = _bus.readByte(getHL());
+	incHL();
 	return (1);
 }
 
 uint8_t	CPU::LOAD_PHLD_R8(uint8_t &src)
 {
-	_bus.writeByte(HL.getValue(), src);
-	HL.decValue();
+	_bus.writeByte(getHL(), src);
+	decHL();
 	return (1);
 }
 
 uint8_t	CPU::LOAD_R8_PHLD(uint8_t &dst)
 {
-	dst = _bus.readByte(HL.getValue());
-	HL.decValue();
+	dst = _bus.readByte(getHL());
+	decHL();
 	return (1);
 }
