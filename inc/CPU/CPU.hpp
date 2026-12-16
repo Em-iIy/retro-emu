@@ -46,15 +46,6 @@ class CPU {
 		void		printflags();
 		void		printRegisters();
 
-	private:
-		MemoryBus	&_bus;
-
-		/*
-			Hi: A
-			Lo: -
-			Accumulator & Flags
-		*/
-		Register	AF;
 		uint8_t 	getA() const {return (AF.getHi());};
 		uint8_t 	getF() const {return (AF.getLo());};
 		uint16_t	getAF() const {return(AF.getValue());};
@@ -62,11 +53,11 @@ class CPU {
 		void		setF(const uint8_t val) {AF.setLo(val & 0xF0);};
 		void		setAF(const uint16_t val) {AF.setValue(val & 0xFFF0);};
 
-		/*
-			Hi: B
-			Lo: C
-		*/
-		Register	BC;
+		void		setFlag(Flag flag, bool value);
+		void		setFlag(Flag flag);
+		void		unsetFlag(Flag flag);
+		bool		checkFlag(Flag flag);
+
 		uint8_t 	getB() const {return (BC.getHi());};
 		uint8_t 	getC() const {return (BC.getLo());};
 		uint16_t	getBC() const {return(BC.getValue());};
@@ -74,11 +65,6 @@ class CPU {
 		void		setC(const uint8_t val) {BC.setLo(val);};
 		void		setBC(const uint16_t val) {BC.setValue(val);};
 
-		/*
-			Hi: D
-			Lo: E
-		*/
-		Register	DE;
 		uint8_t 	getD() const {return (DE.getHi());};
 		uint8_t 	getE() const {return (DE.getLo());};
 		uint16_t	getDE() const {return(DE.getValue());};
@@ -86,11 +72,6 @@ class CPU {
 		void		setE(const uint8_t val) {DE.setLo(val);};
 		void		setDE(const uint16_t val) {DE.setValue(val);};
 
-		/*
-			Hi: H
-			Lo: L
-		*/
-		Register	HL;
 		uint8_t 	getH() const {return (HL.getHi());};
 		uint8_t 	getL() const {return (HL.getLo());};
 		uint16_t	getHL() const {return(HL.getValue());};
@@ -100,19 +81,57 @@ class CPU {
 		void		incHL() {HL.incValue();};
 		void		decHL() {HL.decValue();};
 
+		uint16_t	getSP() const {return(SP.getValue());};
+		void		setSP(const uint16_t val) {SP.setValue(val);};
+
+		uint16_t	getPC() const {return(PC.getValue());};
+		void		setPC(const uint16_t val) {PC.setValue(val);};
+
+		void		ADD(uint8_t b);
+		void		ADDC(uint8_t b);
+		void		SUB(uint8_t b);
+		void		SUBC(uint8_t b);
+		void		AND(uint8_t b);
+		void		XOR(uint8_t b);
+		void		OR(uint8_t b);
+		void		COMPARE(uint8_t b);
+	private:
+		MemoryBus	&_bus;
+
+		/*
+			Hi: A
+			Lo: -
+			Accumulator & Flags
+		*/
+		Register	AF;
+
+		/*
+			Hi: B
+			Lo: C
+		*/
+		Register	BC;
+
+		/*
+			Hi: D
+			Lo: E
+		*/
+		Register	DE;
+
+		/*
+			Hi: H
+			Lo: L
+		*/
+		Register	HL;
+
 		/*
 			Stack Pointer
 		*/
 		Register	SP;
-		uint16_t	getSP() const {return(SP.getValue());};
-		void		setSP(const uint16_t val) {SP.setValue(val);};
 
 		/*
 			Program Counter/Pointer
 		*/
 		Register	PC;
-		uint16_t	getPC() const {return(PC.getValue());};
-		void		setPC(const uint16_t val) {PC.setValue(val);};
 
 		/*
 			Interrupt Master Enable flag
@@ -140,12 +159,6 @@ class CPU {
 		uint8_t		executeInstruction(Instruction &instruction);
 		void		logInstructionData();
 
-		void		setFlag(Flag flag, bool value);
-		void		setFlag(Flag flag);
-		void		unsetFlag(Flag flag);
-		bool		checkFlag(Flag flag);
-
-
 		uint8_t		notImplemented();
 
 		/*	Core instructions	*/
@@ -156,8 +169,6 @@ class CPU {
 		uint8_t		NOP();
 		uint8_t		DI();
 		uint8_t		EI();
-
-
 
 		/*
 			Definitions:
@@ -171,7 +182,6 @@ class CPU {
 				- PIM16	= Data at address pointed to by 16bit of immediate data
 		*/
 
-		
 		/*	LOAD	*/
 			/*	LOAD to 8 bit register	*/
 		uint8_t		LOAD_R8_R8(uint8_t &dst, uint8_t &src); // ex: LD A, B
@@ -222,7 +232,6 @@ class CPU {
 		uint8_t		DEC_PR16(uint16_t &pDst); // ex: INC (HL)
 
 		/*	ADD		*/
-		void		ADD(uint8_t &ra, uint8_t b);
 
 		uint8_t		ADD_R8_R8(uint8_t &ra, uint8_t &rb);
 		uint8_t		ADD_R8_IM8(uint8_t &ra);
@@ -231,50 +240,36 @@ class CPU {
 		uint8_t		ADD_R16_R16(uint16_t &ra, uint16_t &rb);
 
 		/*	ADD CARRY	*/
-		void		ADDC(uint8_t b);
-
 		uint8_t		ADDC_A_R8(uint8_t &rb);
 		uint8_t		ADDC_A_IM8();
 		uint8_t		ADDC_A_PR16(uint16_t &pRb);
 
 		/*	SUB		*/
-		void		SUB(uint8_t b);
-
 		uint8_t		SUB_A_R8(uint8_t &rb);
 		uint8_t		SUB_A_IM8();
 		uint8_t		SUB_A_PR16(uint16_t &pRb);
 
 		/*	SUB CARRY	*/
-		void		SUBC(uint8_t b);
-
 		uint8_t		SUBC_A_R8(uint8_t &rb);
 		uint8_t		SUBC_A_IM8();
 		uint8_t		SUBC_A_PR16(uint16_t &pRb);
 
 		/*	AND		*/
-		void		AND(uint8_t b);
-
 		uint8_t		AND_A_R8(uint8_t &rb); // ex: AND B
 		uint8_t		AND_A_IM8(); // ex: AND d8
 		uint8_t		AND_A_PR16(uint16_t &pRb); // ex: AND (HL)
 		
 		/*	XOR		*/
-		void		XOR(uint8_t b);
-
 		uint8_t		XOR_A_R8(uint8_t &rb); // ex: XOR B
 		uint8_t		XOR_A_IM8(); // ex: XOR d8
 		uint8_t		XOR_A_PR16(uint16_t &pRb); // ex: XOR (HL)
 
 		/*	OR		*/
-		void		OR(uint8_t b);
-
 		uint8_t		OR_A_R8(uint8_t &rb); // ex: OR B
 		uint8_t		OR_A_IM8(); // ex: OR d8
 		uint8_t		OR_A_PR16(uint16_t &pRb); // ex: OR (HL)
 
 		/*	COMPARE	*/
-		void		COMPARE(uint8_t b);
-
 		uint8_t		COMPARE_A_R8(uint8_t &rb); // ex: CP B
 		uint8_t		COMPARE_A_IM8(); // ex: CP d8
 		uint8_t		COMPARE_A_PR16(uint16_t &pRb); // ex: CP (HL)

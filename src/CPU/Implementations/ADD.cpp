@@ -6,19 +6,21 @@ Created on: 11/06/2026
 #include "CPU/CPU.hpp"
 
 
-void		CPU::ADD(uint8_t &ra, uint8_t b)
+void		CPU::ADD(uint8_t b)
 {
+	uint8_t	a = getA();
 	unsetFlag(Flag::N);
-	setFlag(Flag::H, checkCarry(ra, b, 3));
-	setFlag(Flag::C, checkCarry(ra, b, 7));
+	setFlag(Flag::H, checkCarry(a, b, 3));
+	setFlag(Flag::C, checkCarry(a, b, 7));
 
-	ra += b;
-	setFlag(Flag::Z, (ra == 0x00));
+	a += b;
+	setA(a);
+	setFlag(Flag::Z, (a == 0x00));
 }
 
 uint8_t		CPU::ADD_R8_R8(uint8_t &ra, uint8_t &rb)
 {
-	ADD(ra, rb);
+	ADD(rb);
 	// unsetFlag(Flag::N);
 	// setFlag(Flag::H, checkCarry(ra, rb, 3));
 	// setFlag(Flag::C, checkCarry(ra, rb, 7));
@@ -31,7 +33,7 @@ uint8_t		CPU::ADD_R8_R8(uint8_t &ra, uint8_t &rb)
 uint8_t		CPU::ADD_R8_IM8(uint8_t &ra)
 {
 	uint8_t	rb = fetchImmediateByte();
-	ADD(ra, rb);
+	ADD(rb);
 	// unsetFlag(Flag::N);
 	// setFlag(Flag::H, checkCarry(ra, rb, 3));
 	// setFlag(Flag::C, checkCarry(ra, rb, 7));
@@ -44,7 +46,7 @@ uint8_t		CPU::ADD_R8_IM8(uint8_t &ra)
 uint8_t		CPU::ADD_R8_PR16(uint8_t &ra, uint16_t &pRb)
 {
 	uint8_t	rb = _bus.readByte(pRb);
-	ADD(ra, rb);
+	ADD(rb);
 	// unsetFlag(Flag::N);
 	// setFlag(Flag::H, checkCarry(ra, rb, 3));
 	// setFlag(Flag::C, checkCarry(ra, rb, 7));
