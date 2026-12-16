@@ -3,7 +3,9 @@
 
 add_library(Tests
 	CPU/Operations/ADD.cpp
+	CPU/Operations/ADDC.cpp
 	CPU/Operations/SUB.cpp
+	CPU/Operations/SUBC.cpp
 	util.cpp
 )
 

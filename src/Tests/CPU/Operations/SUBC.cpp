@@ -11,21 +11,25 @@ Created on: 16/12/2026
 static int bulkTest(CPU &cpu)
 {
 	int errorCount = 0;
-	for (uint16_t a = 0; a < 256; a++)
+	for (uint16_t c = 0; c < 1; c++)
 	{
-		for (uint16_t b = 0; b < 256; b++)
+		for (uint16_t a = 0; a < 256; a++)
 		{
-			cpu.setA(a);
-			cpu.SUBC(b);
+			for (uint16_t b = 0; b < 256; b++)
+			{
+				cpu.setFlag(CPU::Flag::C, c);
+				cpu.setA(a);
+				cpu.SUBC(b);
 
-			uint16_t	result = a + b;
-			uint16_t	result8Bit = result & 0xFF;
-			bool		halfCarry = ((a & 0x0F) + (b & 0x0F)) > 0x0F;
+				uint16_t	result = a - b - c;
+				uint16_t	result8Bit = result & 0xFF;
+				bool		halfCarry = (a & 0x0F) < ((b & 0x0F) + c);
 
-			errorCount += testNoPrint(cpu.getA() == result8Bit);
-			errorCount += testNoPrint(cpu.checkFlag(CPU::Flag::C) == result > 255);
-			errorCount += testNoPrint(cpu.checkFlag(CPU::Flag::Z) == (result8Bit == 0));
-			errorCount += testNoPrint(cpu.checkFlag(CPU::Flag::H) == halfCarry);
+				errorCount += testNoPrint(cpu.getA() == result8Bit);
+				errorCount += testNoPrint(cpu.checkFlag(CPU::Flag::C) == result > 255);
+				errorCount += testNoPrint(cpu.checkFlag(CPU::Flag::Z) == (result8Bit == 0));
+				errorCount += testNoPrint(cpu.checkFlag(CPU::Flag::H) == halfCarry);
+			}
 		}
 	}
 	return (test(errorCount == 0));

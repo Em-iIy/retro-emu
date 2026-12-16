@@ -6,12 +6,16 @@ Created on: 27/03/2026
 #include "GameBoy.hpp"
 
 void	testADD();
+void	testADDC();
 void	testSUB();
+void	testSUBC();
 
 int	main(int argc, char **argv)
 {
 	testADD();
+	testADDC();
 	testSUB();
+	testSUBC();
 	if (argc != 2)
 		return (1);
 	GameBoy						gameBoy;
