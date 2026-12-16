@@ -5,40 +5,54 @@ Created on: 11/06/2026
 
 #include "CPU/CPU.hpp"
 
-uint8_t		CPU::AND_A_R8(uint8_t &rb)
+void		CPU::AND(uint8_t b)
 {
 	uint8_t		&ra = AF.reg8b.hi;
 
-	ra &= rb;
+	ra &= b;
 	setFlag(Flag::Z, (ra == 0x00));
 	unsetFlag(Flag::N);
 	setFlag(Flag::H);
 	unsetFlag(Flag::C);
+}
+
+uint8_t		CPU::AND_A_R8(uint8_t &rb)
+{
+	AND(rb);
+	// uint8_t		&ra = AF.reg8b.hi;
+
+	// ra &= rb;
+	// setFlag(Flag::Z, (ra == 0x00));
+	// unsetFlag(Flag::N);
+	// setFlag(Flag::H);
+	// unsetFlag(Flag::C);
 	return (1);
 }
 
 uint8_t		CPU::AND_A_IM8()
 {
-	uint8_t		&ra = AF.reg8b.hi;
 	uint8_t		rb = fetchImmediateByte();
+	AND(rb);
+	// uint8_t		&ra = AF.reg8b.hi;
 
-	ra &= rb;
-	setFlag(Flag::Z, (ra == 0x00));
-	unsetFlag(Flag::N);
-	setFlag(Flag::H);
-	unsetFlag(Flag::C);
+	// ra &= rb;
+	// setFlag(Flag::Z, (ra == 0x00));
+	// unsetFlag(Flag::N);
+	// setFlag(Flag::H);
+	// unsetFlag(Flag::C);
 	return (1);
 }
 
 uint8_t		CPU::AND_A_PR16(uint16_t &pRb)
 {
-	uint8_t		&ra = AF.reg8b.hi;
 	uint8_t		rb = _bus.readByte(pRb);
+	AND(rb);
+	// uint8_t		&ra = AF.reg8b.hi;
 
-	ra &= rb;
-	setFlag(Flag::Z, (ra == 0x00));
-	unsetFlag(Flag::N);
-	setFlag(Flag::H);
-	unsetFlag(Flag::C);
+	// ra &= rb;
+	// setFlag(Flag::Z, (ra == 0x00));
+	// unsetFlag(Flag::N);
+	// setFlag(Flag::H);
+	// unsetFlag(Flag::C);
 	return (1);
 }

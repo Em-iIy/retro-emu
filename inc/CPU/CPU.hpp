@@ -197,6 +197,8 @@ class CPU {
 		uint8_t		DEC_PR16(uint16_t &pDst); // ex: INC (HL)
 
 		/*	ADD		*/
+		void		ADD(uint8_t &ra, uint8_t b);
+
 		uint8_t		ADD_R8_R8(uint8_t &ra, uint8_t &rb);
 		uint8_t		ADD_R8_IM8(uint8_t &ra);
 		uint8_t		ADD_R8_PR16(uint8_t &ra, uint16_t &pRb);
@@ -204,36 +206,50 @@ class CPU {
 		uint8_t		ADD_R16_R16(uint16_t &ra, uint16_t &rb);
 
 		/*	ADD CARRY	*/
+		void		ADDC(uint8_t b);
+
 		uint8_t		ADDC_A_R8(uint8_t &rb);
 		uint8_t		ADDC_A_IM8();
 		uint8_t		ADDC_A_PR16(uint16_t &pRb);
 
 		/*	SUB		*/
+		void		SUB(uint8_t b);
+
 		uint8_t		SUB_A_R8(uint8_t &rb);
 		uint8_t		SUB_A_IM8();
 		uint8_t		SUB_A_PR16(uint16_t &pRb);
 
 		/*	SUB CARRY	*/
+		void		SUBC(uint8_t b);
+
 		uint8_t		SUBC_A_R8(uint8_t &rb);
 		uint8_t		SUBC_A_IM8();
 		uint8_t		SUBC_A_PR16(uint16_t &pRb);
 
 		/*	AND		*/
+		void		AND(uint8_t b);
+
 		uint8_t		AND_A_R8(uint8_t &rb); // ex: AND B
 		uint8_t		AND_A_IM8(); // ex: AND d8
 		uint8_t		AND_A_PR16(uint16_t &pRb); // ex: AND (HL)
 		
 		/*	XOR		*/
+		void		XOR(uint8_t b);
+
 		uint8_t		XOR_A_R8(uint8_t &rb); // ex: XOR B
 		uint8_t		XOR_A_IM8(); // ex: XOR d8
 		uint8_t		XOR_A_PR16(uint16_t &pRb); // ex: XOR (HL)
 
 		/*	OR		*/
+		void		OR(uint8_t b);
+
 		uint8_t		OR_A_R8(uint8_t &rb); // ex: OR B
 		uint8_t		OR_A_IM8(); // ex: OR d8
 		uint8_t		OR_A_PR16(uint16_t &pRb); // ex: OR (HL)
 
 		/*	COMPARE	*/
+		void		COMPARE(uint8_t b);
+
 		uint8_t		COMPARE_A_R8(uint8_t &rb); // ex: CP B
 		uint8_t		COMPARE_A_IM8(); // ex: CP d8
 		uint8_t		COMPARE_A_PR16(uint16_t &pRb); // ex: CP (HL)
