@@ -2,7 +2,9 @@
 # Created on: 16/12/2026
 
 add_library(Tests
-	testAdd.cpp
+	CPU/Operations/ADD.cpp
+	CPU/Operations/SUB.cpp
+	util.cpp
 )
 
 target_include_directories(Tests

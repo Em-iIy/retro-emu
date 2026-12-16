@@ -11,7 +11,7 @@ void		CPU::SUB(uint8_t b)
 
 
 	setFlag(Flag::N);
-	setFlag(Flag::H, checkBorrow(a, b, 3));
+	setFlag(Flag::H, checkHalfBorrow(a, b));
 	setFlag(Flag::C, (b > a));
 
 	a -= b;

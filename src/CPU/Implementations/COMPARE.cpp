@@ -10,7 +10,7 @@ void		CPU::COMPARE(uint8_t b)
 	uint8_t		a = getA();
 
 	setFlag(Flag::N);
-	setFlag(Flag::H, checkBorrow(a, b, 3));
+	setFlag(Flag::H, checkHalfBorrow(a, b));
 	setFlag(Flag::C, (b > a));
 
 	a -= b;

@@ -23,6 +23,11 @@ constexpr bool	checkBorrow(uint16_t a, uint16_t b, uint8_t bit)
 	return (((~a & b) | ((a ^ b) & ~(a - b))) & (1 << bit));
 }
 
+constexpr bool	checkHalfBorrow(uint16_t a, uint16_t b)
+{
+	return ((a & 0x0F) < (b & 0x0F));
+}
+
 
 class CPU {
 	public:

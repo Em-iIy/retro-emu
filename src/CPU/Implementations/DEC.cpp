@@ -8,7 +8,7 @@ Created on: 11/06/2026
 uint8_t		CPU::DEC_R8(uint8_t &reg)
 {
 	setFlag(Flag::N);
-	setFlag(Flag::H, checkBorrow(reg, 1, 3));
+	setFlag(Flag::H, checkHalfBorrow(reg, 1));
 	reg--;
 	setFlag(Flag::Z, (reg == 0x00));
 	return (1);

@@ -11,7 +11,7 @@ void		CPU::SUBC(uint8_t b)
 	uint16_t	bc = b + checkFlag(Flag::C);
 	uint16_t	result = a - bc;
 	setFlag(Flag::N);
-	setFlag(Flag::H, checkBorrow(a, bc, 3));
+	setFlag(Flag::H, checkHalfBorrow(a, bc));;
 	setFlag(Flag::C, (bc > a));
 
 	a = result & 0xFF;

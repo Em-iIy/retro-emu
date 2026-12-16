@@ -5,8 +5,13 @@ Created on: 27/03/2026
 
 #include "GameBoy.hpp"
 
+void	testADD();
+void	testSUB();
+
 int	main(int argc, char **argv)
 {
+	testADD();
+	testSUB();
 	if (argc != 2)
 		return (1);
 	GameBoy						gameBoy;
